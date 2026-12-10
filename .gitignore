@@ -1,0 +1,5 @@
+openchamber/node_modules/
+vpet/bin/
+vpet/obj/
+vpet/mod/OpenChamber/plugin/*.dll
+vpet/mod/OpenChamber/plugin/*.pdb

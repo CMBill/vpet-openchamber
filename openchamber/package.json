@@ -1,0 +1,51 @@
+{
+  "name": "vpet-openchamber",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "esbuild src/main.js --bundle --platform=node --format=esm --outfile=service/main.js --banner:js=\"import { createRequire } from 'node:module'; const require = createRequire(import.meta.url);\"",
+    "test": "node --test test/*.test.js",
+    "check": "node scripts/check.mjs",
+    "smoke": "node scripts/smoke.mjs"
+  },
+  "dependencies": {
+    "@openchamber/sdk": "2.9.1"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12"
+  },
+  "openchamber": {
+    "apiVersion": 1,
+    "engines": {
+      "openchamber": ">=2.9.0"
+    },
+    "id": "vpet",
+    "name": "VPet",
+    "icon": "chat-smile-2",
+    "version": "0.1.0",
+    "contributes": {
+      "service": {
+        "entry": "service/main.js",
+        "runtime": "host",
+        "keepRunning": true
+      },
+      "sessionControl": {
+        "content": true
+      },
+      "sessionEvents": {
+        "events": [
+          "turn-started",
+          "turn-finished",
+          "turn-failed",
+          "permission-asked",
+          "question-asked",
+          "session-created",
+          "session-archived",
+          "session-deleted"
+        ],
+        "content": true
+      }
+    }
+  }
+}

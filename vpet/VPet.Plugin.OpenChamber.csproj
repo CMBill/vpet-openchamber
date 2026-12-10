@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>VPet.Plugin.OpenChamber</RootNamespace>
+    <AssemblyName>VPet.Plugin.OpenChamber</AssemblyName>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <EnableDynamicLoading>true</EnableDynamicLoading>
+    <VPetInstallDir Condition="'$(VPetInstallDir)' == ''">D:\SteamLibrary\steamapps\common\VPet</VPetInstallDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="VPet-Simulator.Windows.Interface">
+      <HintPath>$(VPetInstallDir)\VPet-Simulator.Windows.Interface.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="VPet-Simulator.Core">
+      <HintPath>$(VPetInstallDir)\VPet-Simulator.Core.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="LinePutScript">
+      <HintPath>$(VPetInstallDir)\LinePutScript.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+  <Target Name="CopyToMod" AfterTargets="Build">
+    <MakeDir Directories="$(MSBuildProjectDirectory)\mod\OpenChamber\plugin" />
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(MSBuildProjectDirectory)\mod\OpenChamber\plugin" SkipUnchangedFiles="true" />
+  </Target>
+</Project>
